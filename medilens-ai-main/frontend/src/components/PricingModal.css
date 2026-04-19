@@ -1,0 +1,261 @@
+/* PricingModal.css */
+.pm-upgrade-btn {
+  padding: 10px 20px;
+  background-color: #17a2b8;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 6px rgba(23, 162, 184, 0.2);
+}
+
+.pm-upgrade-btn:hover {
+  background-color: #138496;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(23, 162, 184, 0.3);
+}
+
+.pm-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(240, 248, 255, 0.85); /* Slightly blueish white background to match the picture */
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  animation: pm-fadeIn 0.3s ease-out forwards;
+}
+
+@keyframes pm-fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.pm-modal {
+  position: relative;
+  background: transparent;
+  padding: 40px;
+  max-width: 1100px;
+  width: 90%;
+  animation: pm-slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+@keyframes pm-slideUp {
+  from { opacity: 0; transform: translateY(40px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.pm-close-btn {
+  position: absolute;
+  top: 0px;
+  right: 20px;
+  background: none;
+  border: none;
+  font-size: 36px;
+  color: #888;
+  cursor: pointer;
+  transition: color 0.2s;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+.pm-close-btn:hover {
+  color: #333;
+}
+
+.pm-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.pm-subtitle {
+  color: #17a2b8;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 15px;
+}
+
+.pm-title {
+  font-size: 42px;
+  color: #1a202c;
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.pm-plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.pm-plan-card {
+  background: #fff;
+  border: 1px solid #eaeaea;
+  border-radius: 20px;
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.pm-plan-card:hover {
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+  transform: translateY(-5px);
+}
+
+.pm-popular {
+  border: 2px solid #17a2b8;
+  box-shadow: 0 15px 35px rgba(23, 162, 184, 0.15);
+}
+
+.pm-badge {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #17a2b8;
+  color: white;
+  padding: 6px 20px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pm-plan-name {
+  font-size: 20px;
+  color: #1a202c;
+  margin: 0 0 15px 0;
+  font-weight: 500;
+}
+
+.pm-plan-price {
+  font-size: 48px;
+  font-weight: 800;
+  color: #1a202c;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: baseline;
+  line-height: 1;
+}
+
+.pm-period {
+  font-size: 16px;
+  color: #718096;
+  font-weight: 500;
+  margin-left: 4px;
+}
+
+.pm-plan-desc {
+  color: #718096;
+  font-size: 15px;
+  margin: 0 0 30px 0;
+  min-height: 40px;
+}
+
+.pm-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 40px 0;
+  flex-grow: 1;
+}
+
+.pm-features li {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 18px;
+  color: #4a5568;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.pm-check {
+  color: #38a169;
+  font-weight: bold;
+  margin-right: 12px;
+  font-size: 15px;
+}
+
+.pm-action-btn {
+  width: 100%;
+  padding: 16px;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.pm-btn-outline {
+  background: transparent;
+  border: 1px solid #e2e8f0;
+  color: #1a202c;
+}
+
+.pm-btn-outline:hover {
+  border-color: #1a202c;
+  background: #f7fafc;
+}
+
+.pm-btn-filled {
+  background: #17a2b8;
+  border: none;
+  color: white;
+  box-shadow: 0 4px 10px rgba(23, 162, 184, 0.3);
+}
+
+.pm-btn-filled:hover {
+  background: #138496;
+  box-shadow: 0 6px 15px rgba(23, 162, 184, 0.4);
+}
+
+/* Scrollbar styling for modal */
+.pm-modal::-webkit-scrollbar {
+  width: 8px;
+}
+.pm-modal::-webkit-scrollbar-track {
+  background: transparent;
+}
+.pm-modal::-webkit-scrollbar-thumb {
+  background-color: rgba(0,0,0,0.2);
+  border-radius: 10px;
+}
+
+@media (max-width: 992px) {
+  .pm-plans-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .pm-title {
+    font-size: 32px;
+  }
+  .pm-plans-grid {
+    grid-template-columns: 1fr;
+  }
+  .pm-modal {
+    padding: 30px 15px;
+  }
+}

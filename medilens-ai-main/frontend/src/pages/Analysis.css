@@ -1,0 +1,517 @@
+.analysis-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.page-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.analysis-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 24px;
+  flex: 1;
+}
+
+.analysis-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+  background: rgba(8, 14, 30, 0.6) !important;
+  border: 1px solid rgba(0, 212, 255, 0.06) !important;
+}
+
+.card-header {
+  padding: 24px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.card-header .subtitle {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.card-header.with-action {
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.download-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 212, 255, 0.08);
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s;
+  color: var(--primary-color);
+  font-family: inherit;
+}
+
+.download-btn:hover {
+  background: var(--primary-color);
+  color: white;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+.download-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.download-btn:disabled:hover {
+  background: rgba(0, 212, 255, 0.08);
+  color: var(--primary-color);
+  border-color: rgba(0, 212, 255, 0.2);
+  box-shadow: none;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.spin-icon {
+  animation: spin 1s linear infinite;
+}
+
+.card-body {
+  padding: 24px;
+  flex: 1;
+  overflow-y: auto;
+  max-height: calc(100vh - 250px);
+}
+
+.content-pre {
+  white-space: pre-wrap;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.placeholder-text {
+  color: var(--text-secondary);
+  font-style: italic;
+  text-align: center;
+  margin-top: 24px;
+}
+
+/* ── Triage Banner ────────────────────────────────────────── */
+.triage-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+  font-weight: 500;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.triage-low      { background: rgba(34, 197, 94,  0.12); border-color: rgba(34, 197, 94,  0.25); }
+.triage-medium   { background: rgba(234, 179, 8,   0.12); border-color: rgba(234, 179, 8,   0.25); }
+.triage-high     { background: rgba(239, 68, 68,   0.12); border-color: rgba(239, 68, 68,   0.25); }
+.triage-critical { background: rgba(220, 38, 38,   0.2);  border-color: rgba(220, 38, 38,   0.4); }
+
+.triage-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.triage-banner-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.triage-score {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+.triage-score strong {
+  color: var(--text-primary);
+}
+
+/* ── Risk Badges ──────────────────────────────────────────── */
+.risk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.risk-low      { background: rgba(34, 197, 94,  0.15); color: #4ade80; }
+.risk-medium   { background: rgba(234, 179, 8,   0.15); color: #facc15; }
+.risk-high     { background: rgba(239, 68, 68,   0.15); color: #f87171; }
+.risk-critical { background: rgba(220, 38, 38,   0.25); color: #fca5a5; }
+
+/* ── Triage Detail Card ───────────────────────────────────── */
+.triage-section {
+  margin-bottom: 24px;
+}
+
+.triage-section-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 0 0 10px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.triage-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.triage-issue-item,
+.triage-action-item {
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.triage-issue-item {
+  background: rgba(239, 68, 68, 0.06);
+  border-left: 3px solid #f87171;
+  color: var(--text-primary);
+}
+
+.triage-action-item {
+  background: rgba(34, 197, 94, 0.06);
+  border-left: 3px solid #4ade80;
+  color: var(--text-primary);
+}
+
+.triage-empty {
+  font-style: italic;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* ── Top-right Risk Indicator ─────────────────────────────── */
+.risk-indicator {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 20px;
+  border-radius: 16px;
+  border: 1.5px solid;
+  backdrop-filter: blur(10px);
+  min-width: 180px;
+}
+
+.risk-indicator-low {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.3);
+  color: #4ade80;
+}
+.risk-indicator-medium {
+  background: rgba(234, 179, 8, 0.1);
+  border-color: rgba(234, 179, 8, 0.3);
+  color: #facc15;
+}
+.risk-indicator-high {
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #f87171;
+  animation: risk-pulse 2s ease-in-out infinite;
+}
+.risk-indicator-critical {
+  background: rgba(220, 38, 38, 0.15);
+  border-color: rgba(220, 38, 38, 0.6);
+  color: #fca5a5;
+  animation: risk-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes risk-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.3); }
+  50%       { box-shadow: 0 0 0 8px rgba(239, 68, 68, 0); }
+}
+
+.risk-indicator-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.risk-indicator-body {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.risk-indicator-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+}
+
+.risk-indicator-level {
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+}
+
+.risk-indicator-score {
+  font-size: 0.72rem;
+  opacity: 0.65;
+  font-weight: 500;
+}
+
+/* ── Split Right Column ───────────────────────────────────── */
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  height: 100%;
+}
+
+.half-card {
+  flex: 1;
+}
+
+/* ── Compact Triage Settings ──────────────────────────────── */
+.compact-body {
+  padding: 16px 24px;
+}
+
+.compact-section {
+  margin-bottom: 16px;
+}
+
+.compact-list {
+  gap: 6px;
+}
+
+.compact-item {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+}
+
+/* ── Colored AI Sections ──────────────────────────────────── */
+.ai-analysis-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.analysis-section-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.section-pill {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  border: 1px solid rgba(0, 212, 255, 0.2);
+  background: linear-gradient(
+    135deg,
+    rgba(0, 212, 255, 0.1) 0%,
+    rgba(123, 97, 255, 0.05) 50%,
+    rgba(0, 212, 255, 0.08) 100%
+  );
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.1),
+    0 8px 24px rgba(0, 0, 0, 0.15),
+    inset 0 1px 1px rgba(255, 255, 255, 0.08),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.1);
+  border-radius: 28px;
+  padding: 8px 22px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  width: fit-content;
+  color: var(--text-primary);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Top specular highlight */
+.section-pill::before {
+  content: '';
+  position: absolute;
+  top: 1px;
+  left: 12%;
+  right: 12%;
+  height: 45%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  border-radius: 28px 28px 50% 50%;
+  pointer-events: none;
+}
+
+.section-pill.pill-red {
+  color: #f87171;
+  background: linear-gradient(
+    135deg,
+    rgba(239, 68, 68, 0.12) 0%,
+    rgba(239, 68, 68, 0.04) 50%,
+    rgba(239, 68, 68, 0.1) 100%
+  );
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  box-shadow:
+    0 1px 3px rgba(239, 68, 68, 0.05),
+    0 8px 24px rgba(239, 68, 68, 0.08),
+    inset 0 1px 1px rgba(255, 255, 255, 0.05),
+    inset 0 -1px 1px rgba(239, 68, 68, 0.04);
+}
+
+.section-pill.pill-red::before {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+.bullet {
+  margin-right: 6px;
+  font-size: 1.3rem;
+  line-height: 0;
+  vertical-align: middle;
+}
+
+.bullet-black { color: var(--text-secondary); }
+.bullet-red { color: #f87171; }
+.text-red { color: #f87171 !important; }
+
+/* ── Medicines Section ────────────────────────────────────── */
+.medicines-box {
+  display: flex;
+  gap: 12px;
+  background: rgba(34, 197, 94, 0.05);
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(34, 197, 94, 0.15);
+}
+
+.medicine-icon {
+  color: #4ade80;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* ── Language Selector ────────────────────────────────────── */
+.lang-selector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.lang-icon {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-secondary);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  transition: all 0.2s ease;
+}
+
+.lang-btn:hover:not(:disabled) {
+  background: rgba(0, 212, 255, 0.08);
+  border-color: rgba(0, 212, 255, 0.2);
+  color: var(--primary-color);
+}
+
+.lang-btn--active {
+  background: rgba(0, 212, 255, 0.12) !important;
+  border-color: rgba(0, 212, 255, 0.35) !important;
+  color: var(--primary-color) !important;
+  box-shadow: 0 0 12px rgba(0, 212, 255, 0.1);
+}
+
+.lang-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.lang-spinner {
+  color: var(--primary-color);
+  margin-left: 2px;
+}
+
+/* ── Translating Loading State ────────────────────────────── */
+.translating-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 120px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+

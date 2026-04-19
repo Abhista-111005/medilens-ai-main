@@ -1,0 +1,71 @@
+.app-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+.main-content {
+  flex: 1;
+  padding: 24px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+.floating-assist-buttons {
+  position: fixed;
+  right: 32px;
+  bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  z-index: 100;
+}
+
+.assist-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: 30px;
+  border: 1px solid rgba(0, 212, 255, 0.15);
+  background: rgba(12, 20, 40, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3), 0 0 15px rgba(0, 212, 255, 0.05);
+  transition: all 0.3s ease;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+}
+
+.assist-btn.ai {
+  color: var(--primary-color);
+  border-color: rgba(0, 212, 255, 0.2);
+}
+
+.assist-btn.voice {
+  color: var(--accent-color);
+  border-color: rgba(0, 255, 200, 0.15);
+}
+
+.assist-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(0, 212, 255, 0.15);
+  background: rgba(12, 20, 40, 0.85);
+}
+
+.assist-btn.ai:hover {
+  border-color: rgba(0, 212, 255, 0.4);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(0, 212, 255, 0.2);
+}
+
+.assist-btn.voice:hover {
+  border-color: rgba(0, 255, 200, 0.4);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(0, 255, 200, 0.15);
+}
