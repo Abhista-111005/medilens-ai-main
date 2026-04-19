@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { Download, AlertTriangle, CheckCircle, AlertCircle, Pill, Loader2, Globe } from 'lucide-react';
 import axios from 'axios';
 import GlassPanel from '../components/GlassPanel';
+import DoctorConsultation from '../components/DoctorConsultation';
 import './Analysis.css';
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://localhost:5001';
@@ -469,6 +470,9 @@ export default function Analysis() {
                )}
             </div>
           </GlassPanel>
+
+          {/* Doctor Consultation */}
+          <DoctorConsultation triage={activeTriage} />
         </div>
       </div>
     </div>

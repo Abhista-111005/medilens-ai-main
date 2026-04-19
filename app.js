@@ -19,6 +19,8 @@ const authRoutes = require("./routes/authRoutes");
 const chatRoutes = require("./routes/chatRoutes");
 const pdfRoutes = require("./routes/pdfRoutes");
 const translateRoutes = require("./routes/translateRoutes");
+const doctorRoutes = require("./routes/doctorRoutes");
+const videoRoutes = require("./routes/videoRoutes");
 
 const app = express();
 
@@ -60,6 +62,8 @@ app.use("/auth", authRoutes);
 app.use("/", chatRoutes);
 app.use("/", pdfRoutes);
 app.use("/", translateRoutes);
+app.use("/", doctorRoutes);
+app.use("/", videoRoutes);
 
 // Global error handler
 app.use((err, req, res, next) => {
